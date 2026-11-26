@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-11-26
+
+- Fix: maps showed 403 tiles on real domains. Tile requests now send the site's origin as the Referer, which OpenStreetMap's tile policy requires.
+
 ## 0.1.0 — 2026-11-26
 
 First release.

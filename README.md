@@ -102,6 +102,7 @@ The app has no user accounts, and it shows where your car has been. Put it behin
 - **Home** is any geofence with "home" in its name. **Supercharger** is Tesla DC charging. Everything else is **Other**.
 - **Battery health**: after each charge that ends at 40% or more, range at 100% = end range ÷ end %, and capacity = that × efficiency. Health compares the median of the latest 10 sessions with the best of the first 10.
 - Times are stored in UTC and grouped by day and month in `TZ`.
+- **Maps** load tiles from `MAP_TILE_URL` (OpenStreetMap by default). Tile requests send your site's origin, such as `https://tesla.example.com`, because OpenStreetMap's tile policy requires a Referer. They never send the page path. Nothing else leaves your server.
 
 ## Development
 

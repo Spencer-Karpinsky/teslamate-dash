@@ -32,7 +32,9 @@
 				boxZoom: false,
 				keyboard: interactive
 			});
-			L.tileLayer(tiles.tileUrl, { attribution: tiles.attribution, maxZoom: 19 }).addTo(map);
+			// Tile servers such as OpenStreetMap refuse requests with no Referer (403). Send only the
+			// site's origin to the tile server; every other request keeps the page's no-referrer policy.
+			L.tileLayer(tiles.tileUrl, { attribution: tiles.attribution, maxZoom: 19, referrerPolicy: 'origin' }).addTo(map);
 			const accent = getComputedStyle(el).getPropertyValue('--accent').trim() || '#007aff';
 
 			if (pts.length > 1) {
