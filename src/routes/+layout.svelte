@@ -74,6 +74,7 @@
 	</nav>
 
 	<main>
+		<div class="content">
 		{#if data.cars.length > 1}
 			<div class="cars cars-mobile" role="group" aria-label="Car">
 				{#each data.cars as c (c.id)}
@@ -88,6 +89,7 @@
 			</a>
 		{/if}
 		{@render children()}
+		</div>
 	</main>
 
 	<nav class="tabbar" aria-label="Tabs">
@@ -221,8 +223,10 @@
 			padding: 8px 40px 48px;
 		}
 
-		main > :global(*) {
-			max-width: 820px;
+		/* A readable column, centred in the space beside the sidebar. */
+		.content {
+			max-width: 860px;
+			margin: 0 auto;
 		}
 
 		.sidebar {

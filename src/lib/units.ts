@@ -157,3 +157,8 @@ export function moneyPerDistance(amount: number | null | undefined, km: number |
 	if (amount == null || !km) return DASH;
 	return `${new Intl.NumberFormat(p.locale, { style: 'currency', currency: p.currency, minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(amount / toLength(km, p))}/${p.length}`;
 }
+
+/** 99.43 → "99.4" (no % sign), in the user's number format. */
+export function percent(x: number | null | undefined, p: Pick<Prefs, 'locale'>, digits = 1) {
+	return x == null ? DASH : new Intl.NumberFormat(p.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(x);
+}

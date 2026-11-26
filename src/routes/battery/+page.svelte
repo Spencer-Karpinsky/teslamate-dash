@@ -4,7 +4,7 @@
 	import Chart from '#lib/components/Chart.svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { dateTime, distance, energy, toLength } from '#lib/units.js';
+	import { dateTime, distance, energy, percent, toLength } from '#lib/units.js';
 
 	let { data } = $props();
 	const p = $derived(data.prefs);
@@ -34,7 +34,7 @@
 {#if b && b.current}
 	<section class="card hero">
 		<div class="ring" style:--pct={pct ?? 0} style:--c={color}>
-			<span class="num">{pct == null ? '–' : Math.round(pct)}<small>%</small></span>
+			<span class="num">{percent(pct, p)}<small>%</small></span>
 		</div>
 		<div class="facts">
 			<div><span class="k">Range at 100% now</span><span class="v num">{distance(b.current.rangeAt100, p)}</span></div>
@@ -83,7 +83,7 @@
 	}
 
 	.ring span {
-		font: 700 36px var(--font-display);
+		font: 700 32px var(--font-display);
 		letter-spacing: -0.03em;
 	}
 

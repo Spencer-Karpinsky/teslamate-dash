@@ -2,7 +2,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import MapView from '#lib/components/MapView.svelte';
 	import { invalidate } from '$app/navigation';
-	import { age, distance, duration, energy, temperature, efficiency } from '#lib/units.js';
+	import { age, distance, duration, energy, temperature, efficiency, percent } from '#lib/units.js';
 	import Zap from '@lucide/svelte/icons/zap';
 	import MapPin from '@lucide/svelte/icons/map-pin';
 	import Gauge from '@lucide/svelte/icons/gauge';
@@ -120,7 +120,7 @@
 				<a href={resolve('/battery') + page.url.search}>
 					<span class="icon-tile" style:background="var(--green)"><BatteryFull size={17} /></span>
 					<span class="label">Battery health</span>
-					<span class="value">{Math.round(data.battery.pct)}% · {energy(data.battery.kwh, p, 0)}</span>
+					<span class="value">{percent(data.battery.pct, p)}% · {energy(data.battery.kwh, p, 0)}</span>
 					<ChevronRight size={18} class="chev" />
 				</a>
 			</li>
