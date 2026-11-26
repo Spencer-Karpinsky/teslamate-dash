@@ -28,6 +28,7 @@ jobs:
       DATABASE_PORT: '5432'
       DATABASE_USER: teslamate_dash
       DATABASE_PASS: change-me
+      ADMIN_DATABASE_URL: postgres://teslamate:ci-only@127.0.0.1:5432/teslamate
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

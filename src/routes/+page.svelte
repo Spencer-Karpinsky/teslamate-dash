@@ -2,7 +2,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import MapView from '#lib/components/MapView.svelte';
 	import { invalidate } from '$app/navigation';
-	import { age, distance, duration, energy, temperature, efficiency, percent } from '#lib/units.js';
+	import { age, distance, duration, energy, temperature, efficiency, percent, toLength } from '#lib/units.js';
 	import Zap from '@lucide/svelte/icons/zap';
 	import MapPin from '@lucide/svelte/icons/map-pin';
 	import Gauge from '@lucide/svelte/icons/gauge';
@@ -97,6 +97,9 @@
 			<li>
 				<span class="icon-tile" style:background="var(--red)"><MapPin size={17} /></span>
 				<span class="label">{n.state === 'driving' ? 'On the road' : (n.place ?? 'Unknown place')}</span>
+				{#if n.state === 'driving' && n.speedKmh != null}
+					<span class="value">{Math.round(toLength(n.speedKmh, p))} {p.length === 'mi' ? 'mph' : 'km/h'}</span>
+				{/if}
 			</li>
 		</ul>
 	</section>

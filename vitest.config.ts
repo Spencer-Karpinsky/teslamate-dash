@@ -10,6 +10,8 @@ export default defineConfig({
 	},
 	test: {
 		include: ['tests/**/*.test.ts'],
-		testTimeout: 15_000
+		testTimeout: 15_000,
+		// Some tests stage rows in the shared demo database, so files run one after another.
+		fileParallelism: false
 	}
 });
