@@ -1,0 +1,190 @@
+/* Design tokens: a calm, Apple-style look. Light and dark follow the device. */
+:root {
+	color-scheme: light dark;
+
+	--font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+	--font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+	--bg: #f2f2f7;
+	--card: #ffffff;
+	--card-raised: #ffffff;
+	--fill: rgba(120, 120, 128, 0.12);
+	--fill-strong: rgba(120, 120, 128, 0.2);
+	--label: #000000;
+	--label-2: rgba(60, 60, 67, 0.6);
+	--label-3: rgba(60, 60, 67, 0.3);
+	--separator: rgba(60, 60, 67, 0.18);
+	--bar: rgba(249, 249, 249, 0.78);
+	--sidebar: rgba(240, 240, 245, 0.8);
+	--shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+
+	--accent: #007aff;
+	--accent-tint: rgba(0, 122, 255, 0.12);
+	--green: #34c759;
+	--blue: #007aff;
+	--orange: #ff9500;
+	--red: #ff3b30;
+	--grey: #8e8e93;
+
+	--radius: 18px;
+	--radius-sm: 10px;
+	--tap: 44px;
+	--ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+	--dur: 240ms;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #000000;
+		--card: #1c1c1e;
+		--card-raised: #2c2c2e;
+		--fill: rgba(118, 118, 128, 0.24);
+		--fill-strong: rgba(118, 118, 128, 0.36);
+		--label: #ffffff;
+		--label-2: rgba(235, 235, 245, 0.6);
+		--label-3: rgba(235, 235, 245, 0.3);
+		--separator: rgba(84, 84, 88, 0.6);
+		--bar: rgba(22, 22, 24, 0.78);
+		--sidebar: rgba(28, 28, 30, 0.72);
+		--shadow: none;
+
+		--accent: #0a84ff;
+		--accent-tint: rgba(10, 132, 255, 0.2);
+		--green: #30d158;
+		--blue: #0a84ff;
+		--orange: #ff9f0a;
+		--red: #ff453a;
+		--grey: #98989d;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--label);
+	font: 17px/1.35 var(--font);
+	letter-spacing: -0.01em;
+	-webkit-font-smoothing: antialiased;
+	font-feature-settings: 'tnum' 0;
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	margin: 0;
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Cards and grouped inset lists, like iOS Settings. */
+.card {
+	background: var(--card);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 20px;
+}
+
+.group-title {
+	margin: 28px 20px 8px;
+	font-size: 13px;
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: var(--label-2);
+}
+
+.group-foot {
+	margin: 8px 20px 0;
+	font-size: 13px;
+	color: var(--label-2);
+}
+
+.group {
+	background: var(--card);
+	border-radius: var(--radius-sm);
+	box-shadow: var(--shadow);
+	overflow: hidden;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.group > li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: var(--tap);
+	padding: 11px 16px;
+	position: relative;
+}
+
+.group > li + li::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 16px;
+	border-top: 0.5px solid var(--separator);
+}
+
+.group .label {
+	flex: 1;
+	min-width: 0;
+}
+
+.group .value {
+	color: var(--label-2);
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+
+.icon-tile {
+	display: grid;
+	place-items: center;
+	width: 29px;
+	height: 29px;
+	border-radius: 7px;
+	color: #fff;
+	flex: none;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--dur: 0ms;
+	}
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0ms !important;
+		animation-duration: 0ms !important;
+	}
+}

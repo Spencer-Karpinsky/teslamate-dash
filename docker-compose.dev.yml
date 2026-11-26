@@ -1,0 +1,44 @@
+# Development stack: a fake TeslaMate database plus the app, no real data anywhere.
+#   docker compose -f docker-compose.dev.yml up --build
+# Then open http://localhost:4100. Without Docker, use scripts/dev-db.sh and `npm run dev`.
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      - POSTGRES_USER=teslamate
+      - POSTGRES_PASSWORD=dev-only
+      - POSTGRES_DB=teslamate
+    volumes:
+      # Runs once on an empty volume: TeslaMate's schema, then the read-only role.
+      - ./scripts/demo/schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+      - ./scripts/readonly-role.sql:/docker-entrypoint-initdb.d/20-role.sql:ro
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'teslamate']
+      interval: 2s
+      retries: 30
+
+  seed:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ./scripts/demo/seed.ts:/app/seed.ts:ro
+    environment:
+      - DATABASE_URL=postgres://teslamate:dev-only@database:5432/teslamate
+    # Installs only the Postgres client, then fills the demo year (skipped if already filled).
+    command: sh -c "npm init -y >/dev/null && npm pkg set type=module && npm i postgres@4 --silent && node seed.ts"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  teslamate-dash:
+    build: .
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    environment:
+      - DATABASE_HOST=database
+      - DATABASE_USER=teslamate_dash
+      - DATABASE_PASS=change-me
+      - TZ=America/Denver
+    ports:
+      - 4100:3000

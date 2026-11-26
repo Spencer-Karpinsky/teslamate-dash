@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0 — 2026-11-26
+
+First release.
+
+- Now, Drives, Charging, Recap, Battery health and Status screens
+- Read-only Postgres role; schema check at startup; `/healthz`
+- Follows TeslaMate's units and range type; `UNITS` override
+- Optional `AUTH_PASSWORD` login
+- Apple-style light and dark design, phone-first
+- Multi-arch Docker image (amd64, arm64)

@@ -1,0 +1,9 @@
+node_modules
+build
+.svelte-kit
+.devdb
+.env
+.env.*
+.git
+.claude
+*.log
